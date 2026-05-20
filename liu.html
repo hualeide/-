@@ -5,14 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>假条详情</title>
   <link rel="stylesheet" href="static/css/leave-block.css">
+  <link rel="stylesheet" href="static/css/site.css">
   <style>
-    /* 确保布局高度一致，防止数据加载前塌陷 */
     .lefttext { min-height: 46px; }
     .righttext1 { min-height: 100px; }
   </style>
 </head>
 <body>
-  <div class="leave-block">
+  <nav class="liu-nav">
+    <a href="index.html">说明</a>
+    <a href="点我.html">填信息</a>
+    <a href="liu.html" class="active">看假条</a>
+  </nav>
+
+  <p class="shot-tip">截图：手机直接截屏；<strong>电脑先按 <kbd>F12</kbd></strong>，切到手机预览宽度再截。</p>
+
+  <div id="emptyTip" class="empty-tip" hidden>还没有数据，请先 <a href="点我.html">填信息并生成</a>。</div>
+
+  <div class="leave-block" id="leaveContent">
     <div class="leave-card">
       <div class="leave-grid">
         <div class="leave-row"><div class="leave-label">请假类型</div><div class="leave-value">学生校内请假（不可出校）</div></div>
@@ -40,11 +50,11 @@
           <span class="lefttext" id="view-t2"></span>
         </div>
         <div class="item1">
-          <img src="static/picture/duihao.svg" class="icon">
+          <img src="static/picture/duihao.svg" class="icon" alt="">
           <div id="line1"></div>
-          <img src="static/picture/duihao.svg" class="icon">
+          <img src="static/picture/duihao.svg" class="icon" alt="">
           <div id="line2"></div>
-          <img src="static/picture/duihao.svg" class="icon">
+          <img src="static/picture/duihao.svg" class="icon" alt="">
         </div>
         <div class="item">
           <span class="righttext">提交申请</span>
@@ -61,17 +71,23 @@
   <div id="btn">定位销假</div>
 
   <script>
-    // 这段脚本就是负责“对应”的逻辑
     window.onload = function() {
-      // 从本地存储读取你在“点我.html”里填的数据
       const rawData = localStorage.getItem('leaveFullData');
-      if (!rawData) return;
-      const data = JSON.parse(rawData);
+      const emptyTip = document.getElementById('emptyTip');
+      const leaveContent = document.getElementById('leaveContent');
+      const btn = document.getElementById('btn');
 
-      // 自动把数据填入对应的 HTML 标签里
+      if (!rawData) {
+        if (emptyTip) emptyTip.hidden = false;
+        if (leaveContent) leaveContent.style.opacity = '0.35';
+        if (btn) btn.style.opacity = '0.35';
+        return;
+      }
+
+      const data = JSON.parse(rawData);
       const fill = (id, val) => {
         const el = document.getElementById(id);
-        if(el) el.innerText = val || "";
+        if (el) el.innerText = val || '';
       };
 
       fill('view-name', data.name);
@@ -85,9 +101,8 @@
       fill('view-days', data.days);
       fill('view-teacher', data.teacher);
 
-      // 处理审核流程的时间显示
-      if(data.t1) document.getElementById('view-t1').innerHTML = data.t1.replace(' ', '<br>');
-      if(data.t2) document.getElementById('view-t2').innerHTML = data.t2.replace(' ', '<br>');
+      if (data.t1) document.getElementById('view-t1').innerHTML = data.t1.replace(' ', '<br>');
+      if (data.t2) document.getElementById('view-t2').innerHTML = data.t2.replace(' ', '<br>');
     };
   </script>
 </body>

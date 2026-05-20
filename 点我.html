@@ -1,194 +1,310 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>智慧请假 - 信息录入</title>
-    <style>
-        :root {
-            --primary-color: #1a73e8;
-            --primary-gradient: linear-gradient(135deg, #4285f4, #1a73e8);
-            --bg-color: #f4f7fa;
-            --card-bg: #ffffff;
-            --text-color: #333333;
-            --label-color: #5f6368;
-            --border-color: #dadce0;
-        }
-
-        body {
-            font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-            background-color: var(--bg-color);
-            margin: 0;
-            padding: 15px;
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
-        }
-
-        .container { width: 100%; max-width: 440px; }
-
-        .main-card {
-            background: var(--card-bg);
-            padding: 24px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .main-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
-            background: var(--primary-gradient);
-        }
-
-        h2.title {
-            text-align: center; font-size: 1.3rem; margin: 10px 0 25px;
-            background: var(--primary-gradient); -webkit-background-clip: text; color: transparent;
-        }
-
-        .section {
-            background: #f8f9fb; padding: 18px; border-radius: 14px; margin-bottom: 20px;
-            border: 1px solid #eee;
-        }
-
-        .section-header {
-            font-size: 13px; color: var(--primary-color); font-weight: 700;
-            margin-bottom: 15px; display: flex; align-items: center; gap: 6px;
-        }
-
-        .form-group { margin-bottom: 12px; }
-        .form-group:last-child { margin-bottom: 0; }
-
-        label { display: block; font-size: 12px; color: var(--label-color); margin-bottom: 5px; padding-left: 2px; }
-
-        input {
-            width: 100%; padding: 12px; border: 1px solid var(--border-color);
-            border-radius: 10px; box-sizing: border-box; font-size: 14px;
-            transition: all 0.2s; background: #fff;
-        }
-
-        input:focus {
-            outline: none; border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(26,115,232,0.1);
-        }
-
-        .q-group { display: flex; gap: 8px; margin-top: 8px; }
-        .q-btn {
-            flex: 1; padding: 8px; background: #eef4ff; color: var(--primary-color);
-            border: none; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
-        }
-        .q-btn:active { background: #dce7ff; transform: scale(0.98); }
-
-        .btn-go {
-            width: 100%; padding: 16px; background: var(--primary-gradient);
-            color: white; border: none; border-radius: 14px; font-size: 16px;
-            font-weight: 700; cursor: pointer; margin-top: 10px;
-            box-shadow: 0 5px 15px rgba(26,115,232,0.3);
-        }
-
-        @media (max-width: 480px) {
-            body { padding: 0; background: #fff; }
-            .main-card { box-shadow: none; border-radius: 0; padding: 20px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c1222">
+  <title>智慧请假 - 信息录入</title>
+  <link rel="stylesheet" href="static/css/form.css">
+  <link rel="stylesheet" href="static/css/site.css">
 </head>
 <body>
-<div class="container">
-    <div class="main-card">
-        <h2 class="title">请假信息录入</h2>
-
-        <div class="section">
-            <div class="section-header">⏱ 时间与事由</div>
-            <div class="form-group">
-                <label>请假开始时间</label>
-                <input type="datetime-local" id="startTime">
-                <div class="q-group">
-                    <button class="q-btn" onclick="setDuration(1.5)">1.5小时</button>
-                    <button class="q-btn" onclick="setDuration(3)">3小时</button>
-                </div>
-            </div>
-            <div class="form-group"><label>请假结束时间</label><input type="datetime-local" id="endTime"></div>
-            <div class="form-group"><label>请假事由</label><input type="text" id="reason" placeholder="如：身体不舒服"></div>
-        </div>
-
-        <div class="section">
-            <div class="section-header">👤 学生身份信息</div>
-            <div class="form-group"><label>手机号</label><input type="text" id="phone" placeholder="请输入手机号"></div>
-            <div class="form-group"><label>学生姓名</label><input type="text" id="name" placeholder="请输入姓名"></div>
-            <div class="form-group"><label>学生学号</label><input type="text" id="stuId" placeholder="请输入学号"></div>
-        </div>
-
-        <div class="section">
-            <div class="section-header">🏫 组织与班级</div>
-            <div class="form-group"><label>所在院系</label><input type="text" id="dept" placeholder="如：信息工程学院"></div>
-            <div class="form-group"><label>所在年级</label><input type="text" id="grade" placeholder="如：2025"></div>
-            <div class="form-group"><label>所在班级</label><input type="text" id="clazz" placeholder="如：25级虚拟现实技术应用1班"></div>
-        </div>
-
-        <div class="section">
-            <div class="section-header">✍️ 审批信息</div>
-            <div class="form-group"><label>辅导员姓名</label><input type="text" id="teacher" placeholder="请输入审核人姓名"></div>
-        </div>
-
-        <button class="btn-go" onclick="go()">立即生成完整假条</button>
+  <div class="wrap">
+    <nav class="site-nav">
+      <a href="index.html">说明</a>
+      <a href="点我.html" class="active">填信息</a>
+      <a href="liu.html">看假条</a>
+    </nav>
+    <div class="top-bar">
+      <h1>请假信息</h1>
+      <span class="hint" id="draftHint"></span>
     </div>
-</div>
 
-<script>
-    // 初始化开始时间
-    const now = new Date();
-    now.setMinutes(Math.floor(now.getMinutes()/10)*10);
-    document.getElementById('startTime').value = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    <div class="toolbar">
+      <button type="button" class="tool-btn" id="btnLast">填入上次假条信息</button>
+      <button type="button" class="tool-btn secondary" id="btnClear">清空表单</button>
+    </div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+
+    <div class="card">
+      <h2 class="card-title">时间与事由</h2>
+      <div class="field">
+        <label for="startTime">开始时间</label>
+        <input type="datetime-local" id="startTime" autocomplete="off">
+        <div class="row-dur">
+          <button type="button" class="dur-btn" data-h="1.5">1.5 时</button>
+          <button type="button" class="dur-btn" data-h="3">3 时</button>
+          <button type="button" class="dur-btn" data-h="6">6 时</button>
+          <button type="button" class="dur-btn" data-h="24">24 时</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="endTime">结束时间</label>
+        <input type="datetime-local" id="endTime" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="reason">事由</label>
+        <input type="text" id="reason" placeholder="简要说明" enterkeyhint="next" autocomplete="off">
+        <div class="chips" id="reasonChips"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">学生身份</h2>
+      <div class="field">
+        <label for="phone">手机号</label>
+        <input type="tel" id="phone" inputmode="numeric" maxlength="11" placeholder="11 位手机号" enterkeyhint="next" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="name">姓名</label>
+        <input type="text" id="name" placeholder="姓名" enterkeyhint="next" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="stuId">学号</label>
+        <input type="text" id="stuId" inputmode="numeric" placeholder="学号" enterkeyhint="next" autocomplete="username">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">院系班级</h2>
+      <div class="field">
+        <label for="dept">院系</label>
+        <input type="text" id="dept" placeholder="如：信息工程学院" enterkeyhint="next" autocomplete="organization">
+      </div>
+      <div class="field">
+        <label for="grade">年级</label>
+        <input type="text" id="grade" inputmode="numeric" placeholder="如：2025" maxlength="4" enterkeyhint="next">
+      </div>
+      <div class="field">
+        <label for="clazz">班级</label>
+        <input type="text" id="clazz" placeholder="班级名称" enterkeyhint="next">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">审批</h2>
+      <div class="field">
+        <label for="teacher">辅导员姓名</label>
+        <input type="text" id="teacher" placeholder="姓名" enterkeyhint="done" autocomplete="name">
+      </div>
+    </div>
+  </div>
+
+  <div class="bar-bottom">
+    <button type="button" class="submit" id="btnGo">生成假条</button>
+  </div>
+
+  <script>
+    const DRAFT_KEY = 'leaveFormDraft';
+    const DATA_KEY = 'leaveFullData';
+    const FIELD_IDS = ['startTime', 'endTime', 'reason', 'phone', 'name', 'stuId', 'dept', 'grade', 'clazz', 'teacher'];
+    const REASON_PRESETS = ['身体不舒服', '事假', '病假', '回家', '考试/比赛'];
+    const LABELS = {
+      startTime: '开始时间',
+      endTime: '结束时间',
+      reason: '事由',
+      phone: '手机号',
+      name: '姓名',
+      stuId: '学号',
+      dept: '院系',
+      grade: '年级',
+      clazz: '班级',
+      teacher: '辅导员姓名',
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const msgEl = $('msg');
+    const draftHint = $('draftHint');
+
+    function setMsg(text) {
+      msgEl.textContent = text || '';
+    }
+
+    function toLocalInputValue(d) {
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    }
+
+    function initStartTime() {
+      const now = new Date();
+      now.setMinutes(Math.floor(now.getMinutes() / 10) * 10, 0, 0);
+      $('startTime').value = toLocalInputValue(now);
+    }
 
     function setDuration(h) {
-        const startStr = document.getElementById('startTime').value;
-        if(!startStr) return;
-        const start = new Date(startStr);
-        const end = new Date(start.getTime() + h * 60 * 60 * 1000);
-        document.getElementById('endTime').value = new Date(end.getTime() - end.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      const startStr = $('startTime').value;
+      if (!startStr) return;
+      const start = new Date(startStr);
+      const end = new Date(start.getTime() + Number(h) * 60 * 60 * 1000);
+      $('endTime').value = toLocalInputValue(end);
+    }
+
+    function collectForm() {
+      const o = {};
+      FIELD_IDS.forEach((id) => { o[id] = $(id).value; });
+      return o;
+    }
+
+    function applyForm(data) {
+      if (!data || typeof data !== 'object') return;
+      FIELD_IDS.forEach((id) => {
+        if (data[id] != null && data[id] !== '') $(id).value = data[id];
+      });
+    }
+
+    let saveTimer;
+    function scheduleSaveDraft() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(collectForm()));
+          draftHint.textContent = '已自动保存';
+          setTimeout(() => {
+            if (draftHint.textContent === '已自动保存') draftHint.textContent = '';
+          }, 1500);
+        } catch (e) { /* ignore */ }
+      }, 280);
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return false;
+        applyForm(JSON.parse(raw));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function fillFromLastLeave() {
+      try {
+        const raw = localStorage.getItem(DATA_KEY);
+        if (!raw) {
+          setMsg('没有上次的假条数据，请先在下方填过一次并生成。');
+          return;
+        }
+        const d = JSON.parse(raw);
+        $('name').value = d.name || '';
+        $('stuId').value = d.stuId || '';
+        $('phone').value = d.phone || '';
+        $('dept').value = d.dept || '';
+        $('grade').value = d.grade || '';
+        $('clazz').value = d.clazz || '';
+        $('teacher').value = d.teacher || '';
+        setMsg('已填入上次假条中的身份与院系信息（时间与事由未改）。');
+        scheduleSaveDraft();
+      } catch (e) {
+        setMsg('读取上次数据失败。');
+      }
+    }
+
+    function clearForm() {
+      FIELD_IDS.forEach((id) => { $(id).value = ''; });
+      initStartTime();
+      $('endTime').value = '';
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch (e) { /* ignore */ }
+      setMsg('已清空。');
+      draftHint.textContent = '';
+    }
+
+    function focusField(id) {
+      const el = $(id);
+      el.focus({ preventScroll: false });
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
 
     function go() {
-        const sVal = document.getElementById('startTime').value;
-        const eVal = document.getElementById('endTime').value;
-        
-        // 获取所有必填项
-        const fields = ['name', 'stuId', 'phone', 'dept', 'grade', 'clazz', 'teacher', 'reason'];
-        for (let f of fields) {
-            if (!document.getElementById(f).value) {
-                alert("请完整填写所有信息");
-                return;
-            }
+      setMsg('');
+      const order = ['startTime', 'endTime', 'reason', 'phone', 'name', 'stuId', 'dept', 'grade', 'clazz', 'teacher'];
+      for (let i = 0; i < order.length; i += 1) {
+        const id = order[i];
+        if (!$(id).value) {
+          setMsg('请填写：' + LABELS[id]);
+          focusField(id);
+          return;
         }
-        
-        if(!sVal || !eVal) { alert("请选择请假时间"); return; }
+      }
 
-        const s = new Date(sVal);
-        const e = new Date(eVal);
-        const diffDays = ((e - s) / (1000 * 60 * 60 * 24)).toFixed(2);
-        const p = n => String(n).padStart(2, '0');
+      const sVal = $('startTime').value;
+      const eVal = $('endTime').value;
+      const s = new Date(sVal);
+      const e = new Date(eVal);
+      if (e <= s) {
+        setMsg('结束时间须晚于开始时间。');
+        focusField('endTime');
+        return;
+      }
 
-        const fmtHM = (d) => `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
-        const fmtHMS = (d) => `${fmtHM(d)}:${p(Math.floor(Math.random()*60))}`;
+      const diffDays = ((e - s) / (1000 * 60 * 60 * 24)).toFixed(2);
+      const p = (n) => String(n).padStart(2, '0');
+      const fmtHM = (d) => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+      const fmtHMS = (d) => `${fmtHM(d)}:${p(Math.floor(Math.random() * 60))}`;
 
-        const data = {
-            name: document.getElementById('name').value,
-            stuId: document.getElementById('stuId').value,
-            phone: document.getElementById('phone').value,
-            dept: document.getElementById('dept').value,
-            grade: document.getElementById('grade').value,
-            clazz: document.getElementById('clazz').value,
-            teacher: document.getElementById('teacher').value,
-            reason: document.getElementById('reason').value,
-            range: `${fmtHM(s)} 至 ${fmtHM(e)}`,
-            days: diffDays,
-            t1: fmtHM(new Date(s.getTime() - 1500000)), 
-            t2: fmtHMS(new Date(s.getTime() - 600000))   
-        };
+      const data = {
+        name: $('name').value,
+        stuId: $('stuId').value,
+        phone: $('phone').value,
+        dept: $('dept').value,
+        grade: $('grade').value,
+        clazz: $('clazz').value,
+        teacher: $('teacher').value,
+        reason: $('reason').value,
+        range: `${fmtHM(s)} 至 ${fmtHM(e)}`,
+        days: diffDays,
+        t1: fmtHM(new Date(s.getTime() - 1500000)),
+        t2: fmtHMS(new Date(s.getTime() - 600000)),
+      };
 
-        localStorage.setItem('leaveFullData', JSON.stringify(data));
-        window.location.href = 'liu.html';
+      localStorage.setItem(DATA_KEY, JSON.stringify(data));
+      window.location.href = 'liu.html';
     }
-</script>
+
+    function buildReasonChips() {
+      const host = $('reasonChips');
+      REASON_PRESETS.forEach((text) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = text;
+        b.addEventListener('click', () => {
+          $('reason').value = text;
+          scheduleSaveDraft();
+          setMsg('');
+        });
+        host.appendChild(b);
+      });
+    }
+
+    document.querySelectorAll('.dur-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setDuration(btn.getAttribute('data-h'));
+        scheduleSaveDraft();
+        setMsg('');
+      });
+    });
+
+    FIELD_IDS.forEach((id) => {
+      $(id).addEventListener('input', () => {
+        scheduleSaveDraft();
+        setMsg('');
+      });
+      $(id).addEventListener('change', scheduleSaveDraft);
+    });
+
+    $('btnGo').addEventListener('click', go);
+    $('btnLast').addEventListener('click', () => { setMsg(''); fillFromLastLeave(); });
+    $('btnClear').addEventListener('click', clearForm);
+
+    buildReasonChips();
+
+    if (!loadDraft()) {
+      initStartTime();
+    } else {
+      if (!$('startTime').value) initStartTime();
+    }
+  </script>
 </body>
 </html>
