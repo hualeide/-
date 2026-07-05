@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英语期末重点 · 中英对照</title>
+  <style>
+    :root {
+      --bg: #f8f9fc;
+      --card: #fff;
+      --text: #1a1a2e;
+      --muted: #5c6370;
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+      --answer: #059669;
+      --answer-bg: #ecfdf5;
+      --border: #e5e7eb;
+      --section-colors: #7c3aed, #2563eb, #0891b2, #059669, #d97706, #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 60px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 28px 20px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-radius: 16px;
+    }
+    header h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    header p { opacity: .85; font-size: .95rem; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+      justify-content: center;
+    }
+    nav a {
+      padding: 6px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: .85rem;
+    }
+    nav a:hover { background: var(--accent-light); }
+    section {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent);
+    }
+    section .subtitle {
+      color: var(--muted);
+      font-size: .88rem;
+      margin-bottom: 18px;
+    }
+    h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin: 20px 0 10px;
+    }
+    h3:first-of-type { margin-top: 0; }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .word-bank span {
+      background: var(--accent-light);
+      color: #1e40af;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: .9rem;
+    }
+    .passage {
+      background: #f9fafb;
+      padding: 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      margin: 12px 0;
+      font-size: .95rem;
+    }
+    .blank { color: var(--accent); font-weight: 600; border-bottom: 2px dashed var(--accent); }
+    .answer-box {
+      background: var(--answer-bg);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+    .answer-box .label {
+      color: var(--answer);
+      font-weight: 600;
+      font-size: .85rem;
+      margin-bottom: 6px;
+    }
+    .bilingual {
+      margin: 10px 0;
+      padding: 12px 14px;
+      background: #f9fafb;
+      border-radius: 8px;
+    }
+    .bilingual .en { margin-bottom: 6px; }
+    .bilingual .zh { color: var(--answer); font-size: .93rem; }
+    .bilingual .num {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 22px;
+      font-size: .75rem;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+    .bilingual .row { display: flex; align-items: flex-start; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: .9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: #f3f4f6; font-weight: 600; }
+    .mcq {
+      margin: 14px 0;
+      padding: 14px;
+      background: #f9fafb;
+      border-radius: 10px;
+    }
+    .mcq .q-num { font-weight: 700; color: var(--accent); }
+    .mcq .opts { margin: 8px 0 0 16px; color: var(--muted); font-size: .9rem; }
+    .mcq .ans {
+      margin-top: 8px;
+      color: var(--answer);
+      font-weight: 600;
+      font-size: .9rem;
+    }
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (max-width: 600px) { .match-grid { grid-template-columns: 1fr; } }
+    .match-item {
+      padding: 10px 14px;
+      background: #f9fafb;
+      border-radius: 8px;
+      font-size: .9rem;
+    }
+    .match-item .arrow { color: var(--answer); margin: 0 6px; }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .vocab-item {
+      padding: 8px 12px;
+      background: #f9fafb;
+      border-radius: 8px;
+      font-size: .88rem;
+    }
+    .vocab-item strong { color: var(--accent); }
+    .toggle-btn {
+      display: inline-block;
+      margin: 8px 0;
+      padding: 5px 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: .82rem;
+    }
+    .toggle-btn:hover { opacity: .9; }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .82rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>英语期末重点复习</h1>
+      <p>按题型整理 · 中英对照 · 题目与答案分开</p>
+    </header>
+
+    <nav>
+      <a href="#cloze">选词填空</a>
+      <a href="#match">词汇匹配</a>
+      <a href="#mcq">单项选择</a>
+      <a href="#translate">句子翻译</a>
+      <a href="#meeting">会议要点</a>
+      <a href="#vocab">重点词汇</a>
+    </nav>
+
+    <!-- 一、选词填空 -->
+    <section id="cloze">
+      <h2>一、选词填空 Cloze Test</h2>
+      <p class="subtitle">从词库中选词填入空格 | Choose words from the bank</p>
+
+      <h3>U1 P4-4 · 吉利收购沃尔沃</h3>
+      <p><strong>词库 Word Bank：</strong></p>
+      <div class="word-bank">
+        <span>A. manufacturers 制造商</span>
+        <span>B. run 经营/管理</span>
+        <span>C. vehicles 车辆</span>
+        <span>D. based 位于…的</span>
+      </div>
+      <div class="passage">
+        Under China's regulations, foreign car <span class="blank">___1___</span> can only produce cars in China when the company is jointly owned and <span class="blank">___2___</span> by a Chinese company. Thus, the deal was made with Geely. The Hangzhou-<span class="blank">___3___</span> company not only paid Ford $1.8 billion but also invested another $900 million to keep producing Volvo. At the same time, Geely would use Volvo's technology in its <span class="blank">___4___</span>, and build a factory that could produce 300,000 cars per year.
+      </div>
+      <button class="toggle-btn" onclick="toggle('ans-u1')">显示/隐藏答案</button>
+      <div id="ans-u1" class="answer-box hidden">
+        <div class="label">答案 Answer：ABDC</div>
+        <table>
+          <tr><th>空</th><th>英文</th><th>中文</th></tr>
+          <tr><td>1</td><td>manufacturers</td><td>制造商</td></tr>
+          <tr><td>2</td><td>run</td><td>经营、管理</td></tr>
+          <tr><td>3</td><td>based</td><td>位于（杭州的）</td></tr>
+          <tr><td>4</td><td>vehicles</td><td>车辆</td></tr>
+        </table>
+      </div>
+
+      <h3>求职信填空 · Job Application Letter (9–18)</h3>
+      <p><strong>词库 Word Bank：</strong></p>
+      <div class="word-bank">
+        <span>CV 简历</span><span>certificate 证书</span><span>command 掌握</span>
+        <span>marks 成绩</span><span>holidays 假期</span><span>which 这（引导从句）</span>
+        <span>interview 面试</span><span>available 有空的</span>
+        <span>look forward to 期待</span><span>faithfully 敬上</span>
+      </div>
+      <div class="passage">
+        As you can see from the enclosed <span class="blank">9</span>, I have a good school leaving <span class="blank">10</span>. I also have IT skills (Word, Excel, PowerPoint) and a good <span class="blank">11</span> of English, both spoken and written. I achieved very good <span class="blank">12</span> in art and design.<br><br>
+        I spent my last two summer <span class="blank">13</span> working in a local boutique, <span class="blank">14</span> I enjoyed very much. I would appreciate the chance to come for a(n) <span class="blank">15</span> and am <span class="blank">16</span> at any time.<br><br>
+        I <span class="blank">17</span> your reply.<br>
+        Yours <span class="blank">18</span>,<br>
+        Peter Parker
+      </div>
+      <button class="toggle-btn" onclick="toggle('ans-letter')">显示/隐藏答案</button>
+      <div id="ans-letter" class="answer-box hidden">
+        <div class="label">答案 Answer</div>
+        <table>
+          <tr><th>空</th><th>英文</th><th>中文</th></tr>
+          <tr><td>9</td><td>CV</td><td>简历</td></tr>
+          <tr><td>10</td><td>certificate</td><td>证书</td></tr>
+          <tr><td>11</td><td>command</td><td>掌握（语言能力）</td></tr>
+          <tr><td>12</td><td>marks</td><td>成绩、分数</td></tr>
+          <tr><td>13</td><td>holidays</td><td>假期</td></tr>
+          <tr><td>14</td><td>which</td><td>这（关系代词）</td></tr>
+          <tr><td>15</td><td>interview</td><td>面试</td></tr>
+          <tr><td>16</td><td>available</td><td>有空的、可联系的</td></tr>
+          <tr><td>17</td><td>look forward to</td><td>期待</td></tr>
+          <tr><td>18</td><td>faithfully</td><td>敬上（信末用语）</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 二、词汇匹配 -->
+    <section id="match">
+      <h2>二、词汇匹配 Vocabulary Matching</h2>
+      <p class="subtitle">U3 P55 · 将单词与释义连线 | Match words with definitions</p>
+      <div class="match-grid">
+        <div class="match-item"><strong>efficient</strong> 高效的</div>
+        <div class="match-item">(a) not losing time or wasting effort<br>不浪费时间、不浪费精力</div>
+        <div class="match-item"><strong>manufacture</strong> 制造</div>
+        <div class="match-item">(g) produce<br>生产</div>
+        <div class="match-item"><strong>automobile</strong> 汽车</div>
+        <div class="match-item">(f) another word for car<br>汽车的另一种说法</div>
+        <div class="match-item"><strong>tedious</strong> 乏味的</div>
+        <div class="match-item">(c) boring<br>无聊的</div>
+        <div class="match-item"><strong>install</strong> 安装</div>
+        <div class="match-item">(h) put into place<br>放置到位、安装</div>
+      </div>
+      <button class="toggle-btn" onclick="toggle('ans-match')">显示/隐藏答案</button>
+      <div id="ans-match" class="answer-box hidden">
+        <div class="label">答案 Answer</div>
+        efficient <span class="arrow">→</span> (a) &nbsp;|&nbsp;
+        manufacture <span class="arrow">→</span> (g) &nbsp;|&nbsp;
+        automobile <span class="arrow">→</span> (f) &nbsp;|&nbsp;
+        tedious <span class="arrow">→</span> (c) &nbsp;|&nbsp;
+        install <span class="arrow">→</span> (h)
+      </div>
+    </section>
+
+    <!-- 三、单项选择 -->
+    <section id="mcq">
+      <h2>三、单项选择 Multiple Choice</h2>
+      <p class="subtitle">选择最佳答案填入空格 | Choose the best answer</p>
+
+      <div class="mcq">
+        <div><span class="q-num">1.</span> They are trying to find a way to ______ the time between study and part-time jobs better.</div>
+        <div class="opts">他们正试图更好地______学习和兼职之间的时间。<br>A. withstand 承受　B. manage 管理/安排　C. explode 爆炸　D. own 拥有</div>
+        <button class="toggle-btn" onclick="toggle('ans-1')">答案</button>
+        <div id="ans-1" class="ans hidden">B. manage — 管理/安排时间</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">2.</span> The ______ of the new building will start next month.</div>
+        <div class="opts">新大楼的______将于下月开始。<br>A. pride 骄傲　B. construction 建设　C. volume 体积　D. efficiency 效率</div>
+        <button class="toggle-btn" onclick="toggle('ans-2')">答案</button>
+        <div id="ans-2" class="ans hidden">B. construction — 建设</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">4/9.</span> A good leader should ______ their team to achieve better results.</div>
+        <div class="opts">好领导应______团队取得更好成绩。<br>A. install 安装　B. motivate 激励　C. perform 表演　D. remain 保持</div>
+        <button class="toggle-btn" onclick="toggle('ans-4')">答案</button>
+        <div id="ans-4" class="ans hidden">B. motivate — 激励</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">5/10.</span> Her paintings are ______ by bright colours and simple lines.</div>
+        <div class="opts">她的画以鲜艳色彩和简洁线条为______。<br>A. steamed 蒸的　B. performed 表演的　C. characterised 以…为特征　D. roasted 烤的</div>
+        <button class="toggle-btn" onclick="toggle('ans-5')">答案</button>
+        <div id="ans-5" class="ans hidden">C. characterised — 以…为特征</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">6/11.</span> Chinese ______ is famous for its rich flavours and diverse styles.</div>
+        <div class="opts">中国______以丰富风味和多样风格闻名。<br>A. ingredient 食材　B. flour 面粉　C. cuisine 烹饪/菜系　D. style 风格</div>
+        <button class="toggle-btn" onclick="toggle('ans-6')">答案</button>
+        <div id="ans-6" class="ans hidden">C. cuisine — 烹饪、菜系</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">12.</span> Many people choose to ______ to other countries for a better life.</div>
+        <div class="opts">许多人选择______到其他国家谋求更好生活。<br>A. steam 蒸　B. perform 表演　C. install 安装　D. emigrate 移民（出国）</div>
+        <button class="toggle-btn" onclick="toggle('ans-12')">答案</button>
+        <div id="ans-12" class="ans hidden">D. emigrate — 移民（移出本国）</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">13.</span> Too much stress has a ______ effect on our physical and mental health.</div>
+        <div class="opts">过大压力对我们的身心健康有______影响。<br>A. negative 负面的　B. inconvenient 不方便的　C. vital 至关重要的　D. routine 常规的</div>
+        <button class="toggle-btn" onclick="toggle('ans-13')">答案</button>
+        <div id="ans-13" class="ans hidden">A. negative — 负面的</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">14.</span> The company plans to ______ its products to more countries next year.</div>
+        <div class="opts">公司计划明年将产品______到更多国家。<br>A. record 记录　B. distribute 分发/分销　C. illustrate 说明　D. assess 评估</div>
+        <button class="toggle-btn" onclick="toggle('ans-14')">答案</button>
+        <div id="ans-14" class="ans hidden">B. distribute — 分销、分发</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">15.</span> Good communication skills are ______ in building strong relationships.</div>
+        <div class="opts">良好的沟通技巧对建立牢固关系______。<br>A. routine 常规的　B. inconvenient 不方便的　C. vital 至关重要的　D. freezing 冰冻的</div>
+        <button class="toggle-btn" onclick="toggle('ans-15')">答案</button>
+        <div id="ans-15" class="ans hidden">C. vital — 至关重要的</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">16.</span> Our main ______ for next month is improving customer service.</div>
+        <div class="opts">我们下月的主要______是改善客户服务。<br>A. aspect 方面　B. focus 重点/焦点　C. incident 事件　D. trick 技巧</div>
+        <button class="toggle-btn" onclick="toggle('ans-16')">答案</button>
+        <div id="ans-16" class="ans hidden">B. focus — 重点、焦点</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">37.</span> The ______ asked about my strengths and weaknesses during the interview.</div>
+        <div class="opts">______在面试中问了我的优缺点。<br>A. interviewer 面试官　B. aim 目标　C. creation 创作　D. rate 比率</div>
+        <button class="toggle-btn" onclick="toggle('ans-37')">答案</button>
+        <div id="ans-37" class="ans hidden">A. interviewer — 面试官</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">38.</span> Wi-Fi signals are ______, but they help us connect to the internet.</div>
+        <div class="opts">Wi-Fi 信号是______的，但能帮我们连上网。<br>A. error-free 无误的　B. actual 实际的　C. entire 整个的　D. invisible 看不见的</div>
+        <button class="toggle-btn" onclick="toggle('ans-38')">答案</button>
+        <div id="ans-38" class="ans hidden">D. invisible — 看不见的</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">39.</span> Please share only ______ information during the meeting.</div>
+        <div class="opts">会上请只分享______的信息。<br>A. stressful 有压力的　B. relevant 相关的　C. tedious 乏味的　D. well-run 运作良好的</div>
+        <button class="toggle-btn" onclick="toggle('ans-39')">答案</button>
+        <div id="ans-39" class="ans hidden">B. relevant — 相关的</div>
+      </div>
+
+      <div class="mcq">
+        <div><span class="q-num">40.</span> You can ______ our sales team for product details.</div>
+        <div class="opts">产品详情可______我们的销售团队。<br>A. implement 实施　B. illustrate 说明　C. contact 联系　D. record 记录</div>
+        <button class="toggle-btn" onclick="toggle('ans-40')">答案</button>
+        <div id="ans-40" class="ans hidden">C. contact — 联系</div>
+      </div>
+    </section>
+
+    <!-- 四、句子翻译 -->
+    <section id="translate">
+      <h2>四、句子翻译 Sentence Translation</h2>
+      <p class="subtitle">英译中 · English to Chinese</p>
+
+      <h3>U1 · 沃尔沃与吉利</h3>
+      <div class="bilingual">
+        <div class="row"><span class="num">1</span><div>
+          <div class="en">By 1945 Volvo had become well-known outside Sweden, but they were too expensive for most people.</div>
+          <button class="toggle-btn" onclick="toggle('tr-u1-1')">显示译文</button>
+          <div id="tr-u1-1" class="zh hidden">1945年，沃尔沃已经在瑞典境外变得很有名，但价格对大多数人来说还是很贵。</div>
+        </div></div>
+      </div>
+      <div class="bilingual">
+        <div class="row"><span class="num">2</span><div>
+          <div class="en">Geely believed that once Volvo entered the Chinese market, it would soon make a profit.</div>
+          <button class="toggle-btn" onclick="toggle('tr-u1-2')">显示译文</button>
+          <div id="tr-u1-2" class="zh hidden">吉利公司认为，一旦沃尔沃进入中国市场，很快就能盈利。</div>
+        </div></div>
+      </div>
+
+      <h3>U3 · 流水线与自动化</h3>
+      <div class="bilingual">
+        <div class="row"><span class="num">1</span><div>
+          <div class="en">Most of the job on an assembly line is done while standing, which can be tiring, and tired workers make more mistakes.</div>
+          <button class="toggle-btn" onclick="toggle('tr-u3-1')">显示译文</button>
+          <div id="tr-u3-1" class="zh hidden">流水线上的大部分工作都是站着完成的，这很令人疲惫，而劳累的工人容易犯错。</div>
+        </div></div>
+      </div>
+      <div class="bilingual">
+        <div class="row"><span class="num">2</span><div>
+          <div class="en">They are faster, cheaper and more "error-free", which allows more products to be produced at even cheaper prices.</div>
+          <button class="toggle-btn" onclick="toggle('tr-u3-2')">显示译文</button>
+          <div id="tr-u3-2" class="zh hidden">它们更快、更便宜，更"无误"，降低了更多产品的生产成本。</div>
+        </div></div>
+      </div>
+
+      <h3>U5 · 中国烹饪</h3>
+      <div class="bilingual">
+        <div class="row"><span class="num">1</span><div>
+          <div class="en">Chinese cookery has developed and matured over the centuries, forming a rich cultural content.</div>
+          <button class="toggle-btn" onclick="toggle('tr-u5-1')">显示译文</button>
+          <div id="tr-u5-1" class="zh hidden">中国烹饪发展成熟，形成了丰富的文化内涵。</div>
+        </div></div>
+      </div>
+      <div class="bilingual">
+        <div class="row"><span class="num">2</span><div>
+          <div class="en">We also have the Cantonese to thank for dim sum, literally meaning "touch your heart".</div>
+          <button class="toggle-btn" onclick="toggle('tr-u5-2')">显示译文</button>
+          <div id="tr-u5-2" class="zh hidden">我们还要感谢广东人带来了点心，字面意思是"触动你的心"。</div>
+        </div></div>
+      </div>
+
+      <h3>U6 · 会议准时</h3>
+      <div class="bilingual">
+        <div class="row"><span class="num">1</span><div>
+          <div class="en">If everyone knows that the meeting will start right on time, they are more likely to be punctual.</div>
+          <button class="toggle-btn" onclick="toggle('tr-u6-1')">显示译文</button>
+          <div id="tr-u6-1" class="zh hidden">如果每个人都知道会议将准时开始，他们就更可能准时到达。</div>
+        </div></div>
+      </div>
+
+      <h3>U8 · 时间管理</h3>
+      <div class="bilingual">
+        <div class="row"><span class="num">1</span><div>
+          <div class="en">Give yourself enough time for things like traffic jams or incidents that might make you late.</div>
+          <button class="toggle-btn" onclick="toggle('tr-u8-1')">显示译文</button>
+          <div id="tr-u8-1" class="zh hidden">给自己足够的时间以免遇到交通堵塞或可能使你迟到的意外事件等因素。</div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 五、会议要点 -->
+    <section id="meeting">
+      <h2>五、会议要点匹配 Meeting Tips</h2>
+      <p class="subtitle">为段落选择正确标题 | Match headings to paragraphs</p>
+
+      <table>
+        <tr><th>选项</th><th>英文</th><th>中文</th></tr>
+        <tr><td>A</td><td>Show respect</td><td>表示尊重</td></tr>
+        <tr><td>B</td><td>Be prepared</td><td>做准备</td></tr>
+        <tr><td>C</td><td>Only hold necessary meetings</td><td>只开必要会议</td></tr>
+        <tr><td>D</td><td>Finish meetings with a summary and a plan</td><td>以总结和计划结束会议</td></tr>
+        <tr><td>E</td><td>Keep to the point</td><td>不偏离主题</td></tr>
+        <tr><td>F</td><td>Start on time</td><td>准时开始</td></tr>
+      </table>
+
+      <h3>段落 Paragraphs</h3>
+      <div class="passage">
+        <strong>1.</strong> ______. Running an effective meeting – or being a good participant in a meeting – is all about showing respect for others, for their ideas, know-how and advice.<br>
+        <em>开好会或当好参会者，关键在于尊重他人及其想法、专业知识和建议。</em>
+      </div>
+      <div class="passage">
+        <strong>2.</strong> ______. Make sure that all the participants in the meeting have the necessary information and materials. Write an agenda and distribute it at least two days before the meeting. Nobody should take part in a meeting without knowing what the aim of the meeting is.<br>
+        <em>确保所有参会者有必要信息和材料。写议程并至少提前两天分发。没人应在不知道会议目的的情况下参会。</em>
+      </div>
+      <div class="passage">
+        <strong>3.</strong> ______. Begin on time（准时）and end on time, or earlier. If everyone knows that the meeting will start right（正好，恰好）on time, they are more likely to be（可能的）punctual（准时）.<br>
+        <em>准时开始、准时或提前结束。若大家都知道会议准时开，就更可能准时到。</em>
+      </div>
+      <div class="passage">
+        <strong>4.</strong> ______. Try to assess how often routine meetings（例会）really need to be held. For example, staff meetings（职工会议）can perhaps be held less and not every day.<br>
+        <em>评估例会真正需要多频繁。例如职工会议或许不必每天开。</em>
+      </div>
+
+      <button class="toggle-btn" onclick="toggle('ans-meeting')">显示/隐藏答案</button>
+      <div id="ans-meeting" class="answer-box hidden">
+        <div class="label">答案 Answer</div>
+        1 → <strong>A</strong> Show respect 表示尊重<br>
+        2 → <strong>B</strong> Be prepared 做准备<br>
+        3 → <strong>F</strong> Start on time 准时开始<br>
+        4 → <strong>C</strong> Only hold necessary meetings 只开必要会议
+      </div>
+    </section>
+
+    <!-- 六、重点词汇 -->
+    <section id="vocab">
+      <h2>六、重点词汇 Key Vocabulary</h2>
+      <p class="subtitle">按单元与题型汇总 | Summary by topic</p>
+      <div class="vocab-grid">
+        <div class="vocab-item"><strong>manufacturers</strong> 制造商</div>
+        <div class="vocab-item"><strong>run</strong> 经营、管理</div>
+        <div class="vocab-item"><strong>vehicles</strong> 车辆</div>
+        <div class="vocab-item"><strong>based</strong> 位于…的</div>
+        <div class="vocab-item"><strong>efficient</strong> 高效的</div>
+        <div class="vocab-item"><strong>manufacture</strong> 制造（v.）</div>
+        <div class="vocab-item"><strong>automobile</strong> 汽车</div>
+        <div class="vocab-item"><strong>tedious</strong> 乏味的</div>
+        <div class="vocab-item"><strong>install</strong> 安装</div>
+        <div class="vocab-item"><strong>manage</strong> 管理、安排</div>
+        <div class="vocab-item"><strong>construction</strong> 建设</div>
+        <div class="vocab-item"><strong>motivate</strong> 激励</div>
+        <div class="vocab-item"><strong>characterised</strong> 以…为特征</div>
+        <div class="vocab-item"><strong>cuisine</strong> 烹饪、菜系</div>
+        <div class="vocab-item"><strong>emigrate</strong> 移民（出国）</div>
+        <div class="vocab-item"><strong>negative</strong> 负面的</div>
+        <div class="vocab-item"><strong>distribute</strong> 分发、分销</div>
+        <div class="vocab-item"><strong>vital</strong> 至关重要的</div>
+        <div class="vocab-item"><strong>focus</strong> 重点、焦点</div>
+        <div class="vocab-item"><strong>interviewer</strong> 面试官</div>
+        <div class="vocab-item"><strong>invisible</strong> 看不见的</div>
+        <div class="vocab-item"><strong>relevant</strong> 相关的</div>
+        <div class="vocab-item"><strong>contact</strong> 联系</div>
+        <div class="vocab-item"><strong>punctual</strong> 准时的</div>
+        <div class="vocab-item"><strong>CV</strong> 简历</div>
+        <div class="vocab-item"><strong>certificate</strong> 证书</div>
+        <div class="vocab-item"><strong>command</strong> 掌握</div>
+        <div class="vocab-item"><strong>marks</strong> 成绩</div>
+        <div class="vocab-item"><strong>holidays</strong> 假期</div>
+        <div class="vocab-item"><strong>interview</strong> 面试</div>
+        <div class="vocab-item"><strong>available</strong> 有空的</div>
+        <div class="vocab-item"><strong>look forward to</strong> 期待</div>
+        <div class="vocab-item"><strong>faithfully</strong> 敬上</div>
+        <div class="vocab-item"><strong>assembly line</strong> 流水线</div>
+        <div class="vocab-item"><strong>error-free</strong> 无误的</div>
+        <div class="vocab-item"><strong>dim sum</strong> 点心</div>
+        <div class="vocab-item"><strong>agenda</strong> 议程</div>
+        <div class="vocab-item"><strong>routine meetings</strong> 例会</div>
+      </div>
+    </section>
+
+    <footer>老师课堂重点整理 · 点击按钮可隐藏/显示答案，方便自测</footer>
+  </div>
+
+  <script>
+    function toggle(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
